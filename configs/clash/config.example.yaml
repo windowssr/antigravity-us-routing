@@ -1,0 +1,69 @@
+# Mihomo example. Supply your own local node provider before loading.
+# Required files, relative to the core working directory:
+#   rules/antigravity-us.yaml       (copy from this repository)
+#   providers/nodes.local.yaml     (your private node list, never commit)
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+profile:
+  store-selected: true
+
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+    - any:53
+
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+    - 223.5.5.5
+
+proxy-providers:
+  local-nodes:
+    type: file
+    path: ./providers/nodes.local.yaml
+
+proxy-groups:
+  - name: Antigravity-US
+    type: select
+    proxies:
+      - REJECT
+    use:
+      - local-nodes
+    filter: '(?i)(美国|美國|United States|\bUS\b|USA|🇺🇸|🇺🇲)'
+  - name: Default-JP
+    type: select
+    proxies:
+      - REJECT
+    use:
+      - local-nodes
+    filter: '(?i)(日本|Japan|\bJP\b|🇯🇵)'
+
+rule-providers:
+  antigravity-us-domains:
+    type: file
+    behavior: classical
+    format: yaml
+    path: ./rules/antigravity-us.yaml
+
+rules:
+  - DOMAIN,localhost,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - RULE-SET,antigravity-us-domains,Antigravity-US
+  - MATCH,Default-JP

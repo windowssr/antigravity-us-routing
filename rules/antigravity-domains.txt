@@ -1,0 +1,9 @@
+antigravity.google
+antigravity.google.com
+cloudcode-pa.googleapis.com
+daily-cloudcode-pa.googleapis.com
+autopush-cloudcode-pa.sandbox.googleapis.com
+preprod-daily-cloudcode-pa.sandbox.googleapis.com
+businessaicode.googleapis.com
+aicode.googleapis.com
+jetski-webchannel.googleapis.com

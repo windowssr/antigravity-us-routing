@@ -1,0 +1,27 @@
+# Merge these sections into an existing Mihomo configuration.
+# Replace the two placeholder node names with existing proxy names.
+# Copy rules/antigravity-us.yaml to <core working directory>/rules/ first.
+mode: rule
+
+proxy-groups:
+  - name: Antigravity-US
+    type: select
+    proxies:
+      - YOUR_US_NODE_NAME
+  - name: Default-JP
+    type: select
+    proxies:
+      - YOUR_JP_NODE_NAME
+
+rule-providers:
+  antigravity-us-domains:
+    type: file
+    behavior: classical
+    format: yaml
+    path: ./rules/antigravity-us.yaml
+
+rules:
+  # Keep any required loopback/LAN/company network exceptions above these.
+  # Put these lines above other general-purpose routing rules.
+  - RULE-SET,antigravity-us-domains,Antigravity-US
+  - MATCH,Default-JP
